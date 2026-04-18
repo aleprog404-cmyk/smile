@@ -1,8 +1,9 @@
+\\ Codigo que conecta el proyecto con la base de datos
 <?php
 $host = "localhost";
 $user = "root";
 $pass = "";
-$db   = "smile_db";
+$db = "smile_db";
 
 $conexion = mysqli_connect($host, $user, $pass, $db);
 

@@ -1,8 +1,8 @@
-<?php 
-// Incluimos la conexión y el encabezado
-include 'config/db.php'; 
-include 'includes/header.php'; 
-include 'includes/navbar.php'; 
+<?php
+// Incluimos la conexión a la base de datos, el encabezado y la barra de navegación.
+include 'config/db.php';
+include 'includes/header.php';
+include 'includes/navbar.php';
 ?>
 
 <div class="container">
@@ -35,7 +35,7 @@ include 'includes/navbar.php';
     </div>
 </div>
 
-<?php 
+<?php
 // Incluimos el pie de página
-include 'includes/footer.php'; 
+include 'includes/footer.php';
 ?>

@@ -1,3 +1,4 @@
+\\ Barra que permite acceder a las distintas secciones de la pagina (inicio,citas,pacientes y deposito dental)
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
   <div class="container">
     <a class="navbar-brand" href="index.php"><i class="fas fa-tooth"></i> SMILE</a>

@@ -1,16 +1,19 @@
-<?php 
-include '../config/db.php'; 
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+//Seccion que permite agendar citas
 
-// Lógica para guardar la cita
+// Incluimos la conexión a la base de datos, el encabezado y la barra de navegación.
+<?php
+include '../config/db.php';
+include '../includes/header.php';
+include '../includes/navbar.php';
+
+// Lógica para guardar la cita en la base de datos
 if (isset($_POST['guardar_cita'])) {
     $paciente_id = $_POST['paciente_id'];
     $fecha = $_POST['fecha_cita'];
     $motivo = $_POST['motivo'];
 
     $sql = "INSERT INTO citas (paciente_id, fecha_cita, motivo) VALUES ('$paciente_id', '$fecha', '$motivo')";
-    
+
     if (mysqli_query($conexion, $sql)) {
         echo "<div class='alert alert-success mt-3 container'>Cita agendada correctamente.</div>";
     } else {
@@ -34,8 +37,8 @@ if (isset($_POST['guardar_cita'])) {
                                 <option value="">Seleccione...</option>
                                 <?php
                                 $res_p = mysqli_query($conexion, "SELECT id, nombre FROM pacientes");
-                                while($p = mysqli_fetch_array($res_p)) {
-                                    echo "<option value='".$p['id']."'>".$p['nombre']."</option>";
+                                while ($p = mysqli_fetch_array($res_p)) {
+                                    echo "<option value='" . $p['id'] . "'>" . $p['nombre'] . "</option>";
                                 }
                                 ?>
                             </select>
@@ -76,7 +79,7 @@ if (isset($_POST['guardar_cita'])) {
                                       JOIN pacientes p ON c.paciente_id = p.id 
                                       ORDER BY c.fecha_cita ASC";
                             $resultado = mysqli_query($conexion, $query);
-                            while($row = mysqli_fetch_array($resultado)) { ?>
+                            while ($row = mysqli_fetch_array($resultado)) { ?>
                                 <tr>
                                     <td><strong><?php echo $row['nombre']; ?></strong></td>
                                     <td><?php echo date('d/m/Y H:i', strtotime($row['fecha_cita'])); ?></td>
@@ -91,4 +94,7 @@ if (isset($_POST['guardar_cita'])) {
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php
+// Incluimos el pie de página
+include '../includes/footer.php';
+?>

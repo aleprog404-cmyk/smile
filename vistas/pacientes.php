@@ -1,16 +1,17 @@
-<?php 
-include '../config/db.php'; 
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+<?php
+// Incluimos la conexión a la base de datos, el encabezado y la barra de navegación.
+include '../config/db.php';
+include '../includes/header.php';
+include '../includes/navbar.php';
 
-// Lógica para guardar un paciente
+// Lógica para guardar un paciente en la base de datos
 if (isset($_POST['guardar_paciente'])) {
     $nombre = $_POST['nombre'];
     $telefono = $_POST['telefono'];
     $email = $_POST['email'];
 
     $sql = "INSERT INTO pacientes (nombre, telefono, email) VALUES ('$nombre', '$telefono', '$email')";
-    
+
     if (mysqli_query($conexion, $sql)) {
         echo "<div class='alert alert-success mt-3 container'>Paciente guardado con éxito.</div>";
     } else {
@@ -40,7 +41,8 @@ if (isset($_POST['guardar_paciente'])) {
                             <label class="form-label">Email</label>
                             <input type="email" name="email" class="form-control">
                         </div>
-                        <button type="submit" name="guardar_paciente" class="btn btn-primary w-100">Guardar Paciente</button>
+                        <button type="submit" name="guardar_paciente" class="btn btn-primary w-100">Guardar
+                            Paciente</button>
                     </form>
                 </div>
             </div>
@@ -65,7 +67,7 @@ if (isset($_POST['guardar_paciente'])) {
                             <?php
                             $query = "SELECT * FROM pacientes ORDER BY id DESC";
                             $resultado = mysqli_query($conexion, $query);
-                            while($row = mysqli_fetch_array($resultado)) { ?>
+                            while ($row = mysqli_fetch_array($resultado)) { ?>
                                 <tr>
                                     <td><?php echo $row['id']; ?></td>
                                     <td><?php echo $row['nombre']; ?></td>
@@ -83,4 +85,6 @@ if (isset($_POST['guardar_paciente'])) {
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php
+// Incluimos el pie de página
+include '../includes/footer.php'; ?>
